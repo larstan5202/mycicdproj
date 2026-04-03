@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+    push:
+      branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run:
+          pip install pytest ruff
+
+      - name: Run linter
+        run: ruff check .
+
+      - name: Run tests
+        run: pytest
+
+
